@@ -1,0 +1,20 @@
+[tools]
+# go = "latest"
+terraform = "latest"
+
+
+[tasks.infra-init]
+run = """
+terraform -chdir=infra init -upgrade
+"""
+
+[tasks.infra-up]
+run = """
+terraform -chdir=infra apply -auto-approve -compact-warnings -refresh=false -parallelism=30 -lock=false
+terraform -chdir=infra output > infra/outputs.tfvars
+"""
+
+[tasks.infra-down]
+run = """
+terraform -chdir=infra destroy -auto-approve -compact-warnings -refresh=false -parallelism=30 -lock=false
+"""
